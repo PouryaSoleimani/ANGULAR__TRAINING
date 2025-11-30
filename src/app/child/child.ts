@@ -6,7 +6,6 @@ import { Component, Injectable, signal } from '@angular/core';
   templateUrl: './child.html',
   styleUrl: './child.css',
 })
-
 @Injectable({ providedIn: 'root' })
 export class Child {
   public log = signal((value: string) => {

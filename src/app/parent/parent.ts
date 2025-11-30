@@ -11,4 +11,3 @@ export class Parent {
   public store = inject(Child);
   logger = this.store.log();
 }
- 
