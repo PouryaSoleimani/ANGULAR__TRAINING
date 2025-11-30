@@ -1,5 +1,4 @@
-import { Component, inject, Injectable } from '@angular/core';
-import { Parent } from '../parent/parent';
+import { Component, Injectable } from '@angular/core';
 
 @Component({
   selector: 'app-child',
@@ -8,6 +7,4 @@ import { Parent } from '../parent/parent';
   styleUrl: './child.css',
 })
 @Injectable({ providedIn: 'root' })
-export class Child {
-
-}
+export class Child {}

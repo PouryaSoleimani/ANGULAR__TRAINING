@@ -1,4 +1,4 @@
-import { Component, Injectable, signal } from '@angular/core';
+import { Component, Injectable } from '@angular/core';
 import { Child } from '../child/child';
 
 @Component({
@@ -8,4 +8,6 @@ import { Child } from '../child/child';
   styleUrl: './parent.css',
 })
 @Injectable({ providedIn: 'root' })
-export class Parent {}
+export class Parent {
+
+}
