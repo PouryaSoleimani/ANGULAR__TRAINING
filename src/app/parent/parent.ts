@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Child } from '../child/child';
 
 @Component({
@@ -7,5 +7,8 @@ import { Child } from '../child/child';
   templateUrl: './parent.html',
   styleUrl: './parent.css',
 })
-export class Parent {}
+export class Parent {
+  public store = inject(Child);
+  logger = this.store.log();
+}
  

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Injectable, signal } from '@angular/core';
 
 @Component({
   selector: 'app-child',
@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   templateUrl: './child.html',
   styleUrl: './child.css',
 })
-export class Child {}
+
+@Injectable({ providedIn: 'root' })
+export class Child {
+  public log = signal((value: string) => {
+    console.log(value);
+  });
+}
