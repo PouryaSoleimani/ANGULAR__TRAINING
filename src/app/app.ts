@@ -11,16 +11,7 @@ import { Parent } from './parent/parent';
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    Header,
-    Footer,
-    Box,
-    FormsModule,
-    FormComponent,
-    CommonModule,
-    Parent,
-  ],
+  imports: [RouterOutlet, Header, Footer, Box, FormsModule, FormComponent, CommonModule, Parent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
