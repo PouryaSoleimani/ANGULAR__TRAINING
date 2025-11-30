@@ -6,5 +6,11 @@ import { Component, Injectable } from '@angular/core';
   templateUrl: './child.html',
   styleUrl: './child.css',
 })
-@Injectable({ providedIn: 'root' })
 export class Child {}
+
+@Injectable({ providedIn: 'root' })
+export class ChildStore {
+  public childLogger() {
+    console.info('CHILD LOGGER');
+  }
+}
