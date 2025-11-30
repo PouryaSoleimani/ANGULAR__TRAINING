@@ -6,6 +6,7 @@ import { Box } from './Box/box';
 import { FormsModule } from '@angular/forms';
 import { FormComponent } from './form-component/form-component';
 import { CommonModule } from '@angular/common';
+
 @Component({
   standalone: true,
   selector: 'app-root',
