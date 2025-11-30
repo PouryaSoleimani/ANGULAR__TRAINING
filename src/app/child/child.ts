@@ -1,4 +1,4 @@
-import { Component, Injectable } from '@angular/core';
+import { Component, Injectable, signal } from '@angular/core';
 
 @Component({
   selector: 'app-child',
@@ -6,11 +6,14 @@ import { Component, Injectable } from '@angular/core';
   templateUrl: './child.html',
   styleUrl: './child.css',
 })
-export class Child {}
-
 @Injectable({ providedIn: 'root' })
-export class ChildStore {
+export class Child {
+  public isValidated = signal(true);
   public childLogger() {
     console.info('CHILD LOGGER');
   }
+  booleanLogger() {}
 }
+
+
+
