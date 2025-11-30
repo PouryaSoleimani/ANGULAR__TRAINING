@@ -7,11 +7,5 @@ import { Child } from '../child/child';
   templateUrl: './parent.html',
   styleUrl: './parent.css',
 })
-export class Parent {
-  onChildMessage(value : string){
-    console.log('child said', value);
-  }
-  sayHi(){
-    alert('HELLO')
-  }
-}
+export class Parent {}
+ 

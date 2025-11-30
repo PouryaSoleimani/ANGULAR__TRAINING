@@ -1,5 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-child',
@@ -7,10 +6,4 @@ import { Component, EventEmitter, Output } from '@angular/core';
   templateUrl: './child.html',
   styleUrl: './child.css',
 })
-export class Child {
-  @Output() childLog = new EventEmitter();
-
-  sendData() {
-    this.childLog.emit('HELLO FROM CHILD');
-  }
-}
+export class Child {}
