@@ -1,0 +1,4 @@
+<div class="border-2 p-4 border-cyan-500 rounded-xl ">
+  <button (click)="sayHi()">parent btn</button>
+  <app-child (onChildMessage)="() =>onChildMessage($event)" />
+</div>

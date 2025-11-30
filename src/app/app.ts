@@ -6,11 +6,23 @@ import { Box } from './Box/box';
 import { FormsModule } from '@angular/forms';
 import { FormComponent } from './form-component/form-component';
 import { CommonModule } from '@angular/common';
+import { Parent } from './parent/parent';
+import { Child } from './child/child';
 
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, Box, FormsModule, FormComponent, CommonModule],
+  imports: [
+    RouterOutlet,
+    Header,
+    Footer,
+    Box,
+    FormsModule,
+    FormComponent,
+    CommonModule,
+    Parent,
+    Child,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
