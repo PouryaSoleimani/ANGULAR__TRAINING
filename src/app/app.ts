@@ -101,5 +101,3 @@ export class App {
   public count = signal(0);
   public firstName = signal('POURYA');
 }
-
-
