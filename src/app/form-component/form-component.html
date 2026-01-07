@@ -1,7 +1,13 @@
-<div class="border-2 my-5 w-fit mx-auto flex flex-col items-center justify-center gap-6 border-zinc-600 rounded-xl p-3">
+<div
+  class="border-2 my-5 w-fit mx-auto flex flex-col items-center justify-center gap-6 border-zinc-600 rounded-xl p-3"
+>
   <p class="underline font-black decoration-blue-700">LOGIN FORM</p>
-  <input type="text" [(ngModel)]="username" placeholder="username ..."
-    class="border-2 bg-zinc-900 border-zinc-800 px-2 py-1.5 rounded-sm" />
+  <input
+    type="text"
+    [(ngModel)]="username"
+    placeholder="username ..."
+    class="border-2 bg-zinc-900 border-zinc-800 px-2 py-1.5 rounded-sm"
+  />
   <p>{{ username }}</p>
   <!-- <input
     type="text"
@@ -16,8 +22,11 @@
     cFlass="border-2 bg-zinc-900 border-zinc-800 px-2 py-1.5 rounded-sm"
   /> -->
 
-  <button [disabled]="isValid" (click)="SubmitHandler(username)"
-    class="bg-teal-700 px-4 py-2 disabled:opacity-40 disabled:bg-stone-500 rounded-lg w-full">
+  <button
+    [disabled]="isValid"
+    (click)="SubmitHandler(username)"
+    class="bg-teal-700 px-4 py-2 disabled:opacity-40 disabled:bg-stone-500 rounded-lg w-full"
+  >
     LOGIN
   </button>
   <p>{{ AppStore.details() }}</p>
@@ -26,33 +35,41 @@
   <p>LOGGED IN : {{ isUserLoggedIn() == true ? 'TRUE' : 'FALSE' }}</p>
 
   <p class="bg-cyan-200 text-black p-3">LAYOUT : {{ layout }}</p>
-  <p>FULLNAME ==> {{store.fullname()}}</p>
-  <button (click)="store.setFullName(store.fullname() == 'AHMAD MOHSEN' ? 'POURYA' : 'AHMAD MOHSEN')"
-    class="bg-pink-600 px-5 py-3 rounded-lg">
+  <p>FULLNAME ==> {{ store.fullname() }}</p>
+  <button
+    (click)="store.setFullName(store.fullname() == 'AHMAD MOHSEN' ? 'POURYA' : 'AHMAD MOHSEN')"
+    class="bg-pink-600 px-5 py-3 rounded-lg"
+  >
     CHANGE NAME
   </button>
 
   <div id="CART___WRAPPPER">
-    <button (click)="store.addToShoppingCart({id : 1 , title : 'PRODUCT__1'})"
-      class="bg-violet-600 px-5 py-3 rounded-lg">
+    <button
+      (click)="store.addToShoppingCart({ id: 1, title: 'PRODUCT__1' })"
+      class="bg-violet-600 px-5 py-3 rounded-lg"
+    >
       ADD TO CART
     </button>
     <div class="grid grid-cols-5 gap-3 p-3 border-2 border-zinc-800 m-3 rounded-lg">
       @for (item of store.ShoppingCart(); track $index) {
-      <p class="text-white">{{item.title}}</p>
+      <p class="text-white">{{ item.title }}</p>
       }
     </div>
 
     <div id="NUMBERS__WRAPPER">
-      <button class="bg-violet-600 px-5 py-3 rounded-lg" (click)="store.addNumber(store.numbersArray().length + 1)">
+      <button
+        class="bg-violet-600 px-5 py-3 rounded-lg"
+        (click)="store.addNumber(store.numbersArray().length + 1)"
+      >
         ADD NUMBER
       </button>
       <div class="grid grid-cols-5 gap-3 p-3 border-2 border-zinc-800 m-3 rounded-lg">
         @for (number of store.numbersArray(); track $index) {
-        <p class="text-white flex items-center justify-center bg-zinc-800 p-3 rounded-lg">{{number.toString()}}</p>
+        <p class="text-white flex items-center justify-center bg-zinc-800 p-3 rounded-lg">
+          {{ number.toString() }}
+        </p>
         }
       </div>
     </div>
   </div>
-
 </div>
