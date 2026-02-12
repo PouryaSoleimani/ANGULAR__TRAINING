@@ -9,6 +9,7 @@ import { Select } from '../select/select';
   styleUrl: './box.css',
 })
 export class Box {
+  public readonly data = fetch('https://jsonplaceholder.typicode.com/todos');
   public readonly title = 'PRODUCT_1';
   public readonly desc = 'DESC__DESC';
   public readonly price = 200000;
