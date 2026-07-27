@@ -12,7 +12,7 @@ export class Child {
   public childLogger() {
     console.info('CHILD LOGGER');
   }
-  booleanLogger() {}
+  booleanLogger() { }
 }
 
 
