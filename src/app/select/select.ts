@@ -5,4 +5,4 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './select.html',
 })
-export class Select {}
+export class Select { }
