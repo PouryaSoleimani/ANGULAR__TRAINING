@@ -2,9 +2,7 @@
 <main class="items-center justify-between bg-black text-white font-bold">
   <HeaderComponent />
 
-  <div
-    class="border-4 w-fit mx-auto bg-zinc-900 rounded-xl border-zinc-800 my-10 p-10 flex items-center justify-center"
-  >
+  <div class="border-4 w-fit mx-auto bg-zinc-900 rounded-xl border-zinc-800 my-10 p-10 flex items-center justify-center">
     <h2>
       THIS IS MY NAME :
       <span class="bg-zinc-300 mx-4 text-black p-3 rounded-md">{{ name }}</span>
@@ -18,33 +16,14 @@
   </div>
 
   <div class="flex items-center justify-center p-10">
-    <img
-      [src]="imgUrl"
-      alt="angular"
-      class="rounded-xl hover:scale-105 duration-300 transition-all shadow-md shadow-white"
-    />
+    <img class="rounded-xl hover:scale-105 duration-300 transition-all shadow-md shadow-white" [src]="imgUrl" alt="angular" />
   </div>
 
-  <div
-    class="items-center justify-center pb-5 border-2 flex flex-col w-fit mx-auto gap-y-5 p-5 rounded-xl border-zinc-800"
-  >
-    <input
-      placeholder="Title"
-      class="border p-2 rounded-xl bg-zinc-800"
-      type="text"
-      [(ngModel)]="inputStringValue"
-    />
-    <input
-      placeholder="Price"
-      class="border p-2 rounded-xl bg-zinc-800"
-      type="number"
-      [(ngModel)]="inputNumberValue"
-    />
-    <button
-      [disabled]="isDisabled"
-      class="px-4 py-2 bg-emerald-900 w-full rounded-lg font-bold text-white"
-      (click)="handleSubmit(inputStringValue, inputNumberValue)"
-    >
+  <div class="items-center justify-center pb-5 border-2 flex flex-col w-fit mx-auto gap-y-5 p-5 rounded-xl border-zinc-800">
+    <input placeholder="Title" class="border p-2 rounded-xl bg-zinc-800" type="text" [(ngModel)]="inputStringValue" />
+    <input placeholder="Price" class="border p-2 rounded-xl bg-zinc-800" type="number" [(ngModel)]="inputNumberValue" />
+    <button class="px-4 py-2 bg-emerald-900 w-full rounded-lg font-bold text-white" [disabled]="isDisabled"
+      (click)="handleSubmit(inputStringValue, inputNumberValue)">
       CLICK ME
     </button>
   </div>
@@ -56,113 +35,93 @@
   </div>
   <!-- ^ NG__IF ------------------------------------------------------------------------------------------------------------->
   @if (isDisabled == false) {
-  <div class="w-fit mx-auto my-4 bg-red-900 px-5 py-3 rounded-lg font-black text-white">FALSE</div>
+  <div class="w-fit mx-auto my-4 bg-red-900 px-5 py-3 rounded-lg font-black text-white">
+    FALSE
+  </div>
   } @else {
   <div class="w-fit mx-auto my-4 bg-emerald-900 px-5 py-3 rounded-lg font-black text-white">
     TRUE
   </div>
   }
   <div class="flex items-center justify-center">
-    <button
-      (click)="handleToggle()"
-      class="bg-sky-900 mx-auto px-5 py-3 rounded-xl text-white font-bold"
-    >
+    <button (click)="handleToggle()" class="bg-sky-900 mx-auto px-5 py-3 rounded-xl text-white font-bold">
       TOGGLE SHOW
     </button>
   </div>
   <!-- ^ NG__CLASS & NG__STYLE ----------------------------------------------------------------------------------------------------------->
-  @if(2 < 3){
-  <div [ngStyle]="{ backgroundColor: getColor() }">TRUE</div>
-  }@else {
-  <div [ngClass]="2 < 3 ? 'bg-red-600' : 'bg-blue-600'">FALSE</div>
-  }
-  <div
-    [ngClass]="
+  @if (2 < 3) { <div [ngStyle]="{ backgroundColor: getColor() }">TRUE</div>
+    } @else {
+    <div [ngClass]="2 < 3 ? 'bg-red-600' : 'bg-blue-600'">FALSE</div>
+    }
+    <div [ngClass]="
       color === 'black'
         ? 'text-black bg-white w-fit p-3 mx-auto'
         : 'text-blue-600 bg-blue-200 w-fit mx-auto p-3'
-    "
-  >
-    COLOR
-  </div>
+    ">
+      COLOR
+    </div>
 
-  <app-form-component></app-form-component>
-  <!--^ NG FOR ------------------------------------------------------------------------------------------------------------->
-  <div class="grid grid-cols-6 w-fit border-2 border-orange-600 mx-auto p-3 gap-3">
-    @for(item of FakeDataProducts ; track item.id){
-    <p class="bg-white text-black p-3 border-2 border-zinc-600">
-      {{ item.id.toString().slice(0, 2) }} - {{ item.title }}
-    </p>
-    }
-  </div>
-
-  <!-- ^ CLICK ------------------------------------------------------------------------------------------------------------->
-  <div class="flex items-center justify-center">
-    <button
-      (click)="addProduct()"
-      class="w-fit mx-auto bg-zinc-800 p-3 m-3 border-2 border-zinc-700"
-    >
-      ADD PRODUCT
-    </button>
-  </div>
-
-  <!-- ^ PRACTICE 2------------------------------------------------------------------------------------------------------------->
-  <div class="border-2 h-auto flex flex-col items-center justify-center gap-4 p-4 border-zinc-600">
-    <button (click)="detailsShowToggler()" class="bg-orange-400 px-5 py-3 rounded-xl w-fit">
-      SHOW DETAILS
-    </button>
-    @if (isShowDetails) {
-    <p class="bg-white text-black font-bold p-3 rounded-xl border-2 border-orange-400">
-      {{ details() }}
-    </p>
-    }
-    <!-- --------------------------------------------------------------------------------------------------------- -->
-    <button class="bg-cyan-500 p-3 rounded-md" (click)="addNumberToArray()">ADD NUMBER</button>
-    <div class="grid grid-cols-5 gap-3 border-t-4 pt-4 bg-black z-999">
-      @for (number of numbersArray; track $index) {
-      <p
-        class="size-12 flex items-center justify-center rounded-full font-bold border-2 border-zinc-900"
-        [ngClass]="$index % 2 == 0 ? 'bg-orange-400' : 'bg-cyan-500'"
-      >
-        {{ number }}
+    <app-form-component></app-form-component>
+    <!--^ NG FOR ------------------------------------------------------------------------------------------------------------->
+    <div class="grid grid-cols-6 w-fit border-2 border-orange-600 mx-auto p-3 gap-3">
+      @for (item of FakeDataProducts; track item.id) {
+      <p class="bg-white text-black p-3 border-2 border-zinc-600">
+        {{ item.id.toString().slice(0, 2) }} - {{ item.title }}
       </p>
       }
     </div>
 
-    <!-- ^ NG__FOR -->
-    <div class="p-3 w-1/2 border-2 border-zinc-800 rounded-lg grid grid-cols-4 gap-5">
-      @for (name of namesArray; track $index) {
-      <p
-        class="bg-zinc-800 p-3 rounded-lg border-2 text-white"
-        [ngClass]="borderColorChanger($index)"
-      >
-        {{ name.id }}. {{ name.name }}
-      </p>
-      }
-    </div>
-
-    <!-- ^ NG__FORMS -->
-    <div class="flex bg-black border-2 border-zinc-600 p-3 rounded-lg flex-col gap-2 bg">
-      <Label [htmlFor]="name">NAME</Label>
-      <input
-        [(ngModel)]="newName"
-        type="text"
-        class="p-3 bg-zinc-800 text-white font-bold rounded-sm"
-      />
-      <button
-        class="bg-amber-900 py-1 rounded-sm"
-        (keypress)="addNewNameHandler(newName)"
-        (click)="addNewNameHandler(newName)"
-      >
-        ADD
+    <!-- ^ CLICK ------------------------------------------------------------------------------------------------------------->
+    <div class="flex items-center justify-center">
+      <button (click)="addProduct()" class="w-fit mx-auto bg-zinc-800 p-3 m-3 border-2 border-zinc-700">
+        ADD PRODUCT
       </button>
     </div>
 
-    <!-- ^ EVENT EMITTERS ------------------------------------------------------------------------------------------------------------------------------------------------------------------------>
-    <app-parent></app-parent>
-  </div>
+    <!-- ^ PRACTICE 2------------------------------------------------------------------------------------------------------------->
+    <div class="border-2 h-auto flex flex-col items-center justify-center gap-4 p-4 border-zinc-600">
+      <button (click)="detailsShowToggler()" class="bg-orange-400 px-5 py-3 rounded-xl w-fit">
+        SHOW DETAILS
+      </button>
+      @if (isShowDetails) {
+      <p class="bg-white text-black font-bold p-3 rounded-xl border-2 border-orange-400">
+        {{ details() }}
+      </p>
+      }
+      <!-- --------------------------------------------------------------------------------------------------------- -->
+      <button class="bg-cyan-500 p-3 rounded-md" (click)="addNumberToArray()">ADD NUMBER</button>
+      <div class="grid grid-cols-5 gap-3 border-t-4 pt-4 bg-black z-999">
+        @for (number of numbersArray; track $index) {
+        <p class="size-12 flex items-center justify-center rounded-full font-bold border-2 border-zinc-900"
+          [ngClass]="$index % 2 == 0 ? 'bg-orange-400' : 'bg-cyan-500'">
+          {{ number }}
+        </p>
+        }
+      </div>
 
-  <app-footer />
+      <!-- ^ NG__FOR -->
+      <div class="p-3 w-1/2 border-2 border-zinc-800 rounded-lg grid grid-cols-4 gap-5">
+        @for (name of namesArray; track $index) {
+        <p class="bg-zinc-800 p-3 rounded-lg border-2 text-white" [ngClass]="borderColorChanger($index)">
+          {{ name.id }}. {{ name.name }}
+        </p>
+        }
+      </div>
+
+      <!-- ^ NG__FORMS -->
+      <div class="flex bg-black border-2 border-zinc-600 p-3 rounded-lg flex-col gap-2 bg">
+        <Label [htmlFor]="name">NAME</Label>
+        <input class="p-3 bg-zinc-800 text-white font-bold rounded-sm" [(ngModel)]="newName" type="text" />
+        <button class="bg-amber-900 py-1 rounded-sm" (keypress)="addNewNameHandler(newName)" (click)="addNewNameHandler(newName)">
+          ADD
+        </button>
+      </div>
+
+      <!-- ^ EVENT EMITTERS ------------------------------------------------------------------------------------------------------------------------------------------------------------------------>
+      <app-parent></app-parent>
+    </div>
+
+    <app-footer />
 </main>
 <!-- ^ END ------------------------------------------------------------------------->
 <router-outlet />
